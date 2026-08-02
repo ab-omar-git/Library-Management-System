@@ -36,7 +36,6 @@ def members_requirements():
 
     return members_data
 
-
 def borrow_book(members, books):
     book_isbn = input("Enter book isbn: ")
     member_id = int(input("Enter Member ID: "))
@@ -112,6 +111,70 @@ def return_book(members, books):
 
     return f"Book is successfully returned"
 
+def add_book(books):
+    book_data = books_requirements()
+    books.append(book_data)
+
+def remove_book(books):
+    book_isbn = input("Enter book isbn: ")
+    found = False
+    for book in books:
+        if book["isbn"] == book_isbn:
+            books.remove(book)
+            found = True
+            break
+    if not found:
+        print(f"{book_isbn} not in books")
+
+def update_book(books):
+    book_isbn = input("Enter book isbn: ")
+    found = False
+    for book in books:
+        if book["isbn"] == book_isbn:
+            print(f"Choose field to update:-\n.ISBN\n.Title\n.Author\n.Publication_date")
+            user_input = input("Choice: ").lower()
+            book[user_input] = input(f"Update {user_input}: ")
+            found = True
+            break
+    if not found:
+        print(f"{book_isbn} not in books")
+
+def list_books(books):
+    for book in books:
+        print(book)
+
+def add_member(members):
+    member_data = members_requirements()
+    members.append(member_data)
+
+def remove_member(members):
+    member_id = int(input("Enter Member ID: "))
+    found = False
+    for member in members:
+        if member["member_id"] == member_id:
+            members.remove(member)
+            found = True
+            break
+    if not found:
+        print(f"{member_id} not in members")
+
+def update_member(members):
+    member_id = int(input("Enter Member ID: "))
+    found = False
+    for member in members:
+        if member["member_id"] == member_id:
+            print(f"Choose field to update:-\n.Name\n.Email\n.Borrowed_books")
+            user_input = input("Choice: ").lower()
+            member[user_input] = input(f"Update {user_input}: ")
+            found = True
+            break
+    if not found:
+        print(f"{member_id} not in members")
+
+def list_members(members):
+    for member in members:
+        print(member)
+
 while not exit:
     print(f">Add book\n>Remove book\n>Update book\n>Borrow book\n>Return book\n>List books\n>Add member\n>Remove member\n>Update member\n>List members\n>Exit")
     user_input = input("Choice: ").lower()
@@ -119,32 +182,13 @@ while not exit:
         exit = True
 
     elif user_input == "add book":
-        book_data = books_requirements()
-        books.append(book_data)
+        add_book(books)
 
     elif user_input == "remove book":
-        book_isbn = input("Enter book isbn: ")
-        found = False
-        for book in books:
-            if book["isbn"] == book_isbn:
-                books.remove(book)
-                found = True
-                break
-        if not found:
-            print(f"{book_isbn} not in books")
+        remove_book(books)
 
     elif user_input == "update book":
-        book_isbn = input("Enter book isbn: ")
-        found = False
-        for book in books:
-            if book["isbn"] == book_isbn:
-                print(f"Choose field to update:-\n.ISBN\n.Title\n.Author\n.Publication_date")
-                user_input = input("Choice: ").lower()
-                book[user_input] = input(f"Update {user_input}: ")
-                found = True
-                break
-        if not found:
-            print(f"{book_isbn} not in books")
+        update_book(books)
 
     elif user_input == "borrow book":
         print(borrow_book(members, books))
@@ -153,40 +197,19 @@ while not exit:
         print(return_book(members, books))
 
     elif user_input == "list books":
-        for book in books:
-            print(book)
+        list_books(books)
 
     elif user_input == "add member":
-        member_data = members_requirements()
-        members.append(member_data)
+        add_member(members)
 
     elif user_input == "remove member":
-        member_id = int(input("Enter Member ID: "))
-        found = False
-        for member in members:
-            if member["member_id"] == member_id:
-                members.remove(member)
-                found = True
-                break
-        if not found:
-            print(f"{member_id} not in members")
+        remove_member(members)
 
     elif user_input == "update member":
-        member_id = int(input("Enter Member ID: "))
-        found = False
-        for member in members:
-            if member["member_id"] == member_id:
-                print(f"Choose field to update:-\n.Name\n.Email\n.Borrowed_books")
-                user_input = input("Choice: ").lower()
-                member[user_input] = input(f"Update {user_input}: ")
-                found = True
-                break
-        if not found:
-            print(f"{member_id} not in members")
+        update_member(members)
 
     elif user_input == "list members":
-        for member in members:
-            print(member)
+        list_members(members)
 
     else:
         print("Invalid choice")
