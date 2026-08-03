@@ -1,10 +1,45 @@
+import json
+import os
 from book import Book
 from member import Member
 
 class Library:
     def __init__(self):
+        script_dir = os.path.dirname(os.path.abspath(__file__))
+
+        self.books_file = os.path.join(script_dir, "data", "books.json")
+        self.members_file = os.path.join(script_dir, "data", "members.json")
+
+        os.makedirs(os.path.join(script_dir, "data"), exist_ok=True)
+
         self.books = []
         self.members = []
+
+        self.load_data()
+
+    def load_data(self):
+        if os.path.exists(self.books_file):
+            with open(self.books_file, "r") as f:
+                books_data = json.load(f)
+                self.books = [Book.from_dict(book_dict) for book_dict in books_data]
+        else:
+            self.books = []
+
+        if os.path.exists(self.members_file):
+            with open(self.members_file, "r") as f:
+                members_data = json.load(f)
+                self.members = [Member.from_dict(member_dict) for member_dict in members_data]
+        else:
+            self.members = []
+
+    def save_data(self):
+        with open(self.books_file, "w") as f:
+            books_data = [book.to_dict() for book in self.books]
+            json.dump(books_data, f, indent=4)
+
+        with open(self.members_file, "w") as f:
+            members_data = [member.to_dict() for member in self.members]
+            json.dump(members_data, f, indent=4)
 
     def borrow_book(self):
         book_isbn = input("Enter book isbn: ")
@@ -41,6 +76,7 @@ class Library:
 
             self.members[member_index].borrowed_books.append(book_isbn)
 
+        self.save_data()
         return f"Book is successfully borrowed"
 
     def return_book(self):
@@ -79,11 +115,13 @@ class Library:
             else:
                 return f"Book {book_isbn} is not borrowed by anyone and thus you are unable to return book"
 
+        self.save_data()
         return f"Book is successfully returned"
 
     def add_book(self):
         new_book = Book.from_user_input()
         self.books.append(new_book)
+        self.save_data()
         print("Book added successfully")
 
     def remove_book(self):
@@ -93,6 +131,7 @@ class Library:
             if book.isbn == book_isbn:
                 self.books.remove(book)
                 found = True
+                self.save_data()
                 print("Book removed successfully")
                 break
         if not found:
@@ -114,6 +153,7 @@ class Library:
                 new_value = input(f"Update {user_input}: ")
                 setattr(book, user_input, new_value)
                 found = True
+                self.save_data()
                 print(f"'{user_input}' updated successfully")
                 break
         if not found:
@@ -126,6 +166,7 @@ class Library:
     def add_member(self):
         new_member = Member.from_user_input()
         self.members.append(new_member)
+        self.save_data()
         print("Member added successfully")
 
     def remove_member(self):
@@ -135,6 +176,7 @@ class Library:
             if member.member_id == member_id:
                 self.members.remove(member)
                 found = True
+                self.save_data()
                 print('Member removed successfully')
                 break
         if not found:
@@ -156,6 +198,7 @@ class Library:
                 new_value = input(f"Update {user_input}: ")
                 setattr(member, user_input, new_value)
                 found = True
+                self.save_data()
                 print(f"'{user_input}' updated successfully")
                 break
         if not found:

@@ -1,0 +1,10 @@
+[
+    {
+        "isbn": "9780743273565",
+        "title": "The Great Gatsby",
+        "author": "F. Scott Fitzgerald",
+        "publication_date": "1925",
+        "is_borrowed": false,
+        "borrowed_by": null
+    }
+]

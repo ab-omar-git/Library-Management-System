@@ -8,6 +8,7 @@ while not exit:
     print(f">Add book\n>Remove book\n>Update book\n>Borrow book\n>Return book\n>List books\n>Add member\n>Remove member\n>Update member\n>List members\n>Exit")
     user_input = input("Choice: ").lower()
     if user_input == "exit":
+        library.save_data()
         exit = True
 
     elif user_input == "add book":
