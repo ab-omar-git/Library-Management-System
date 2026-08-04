@@ -207,3 +207,68 @@ class Library:
     def list_members(self):
         for member in self.members:
             print(member)
+
+    def search_books(self):
+        print("Search books by:-")
+        print("- Title")
+        print("- Author")
+        print("- ISBN")
+        user_choice = input("Choice: ").lower().strip()
+
+        choices = ["title", "author", "isbn"]
+        if user_choice not in choices:
+            print("Invalid choice.")
+            return
+
+        print(f"Enter book {user_choice}")
+        user_input = input("-> ").lower().strip()
+
+        results = []
+        found = False
+        for book in self.books:
+            value = getattr(book, user_choice)
+            if user_input in value.lower():
+                results.append(book)
+                found = True
+        if not found:
+            print(f"No book with {user_choice.capitalize()}: {user_input.title()} found.")
+        else:
+            for book in results:
+                print(book)
+
+    def search_members(self):
+        print("Search members by:-")
+        print("- Name")
+        print("- ID")
+        user_choice = input("Choice: ").lower().strip()
+
+        choices = ["name", "id"]
+        if user_choice not in choices:
+            print("Invalid choice.")
+            return
+
+        if user_choice == "id":
+            user_choice = "member_id"
+
+        print(f"Enter member {user_choice}")
+        user_input = input("-> ").lower().strip()
+        if user_choice == "member_id":
+            if not user_input.isdigit():
+                print("Invalid Member ID. Must be a number.")
+                return
+            user_input = int(user_input)
+
+        results = []
+        found = False
+        for member in self.members:
+            value = getattr(member, user_choice)
+            if str(user_input).lower() in str(value).lower():
+                results.append(member)
+                found = True
+
+        if not found:
+            display_fields = {"name": "Name", "member_id": "ID"}
+            print(f"No member with {display_fields.get(user_choice, user_choice)}: {user_input} found.")
+        else:
+            for member in results:
+                print(member)

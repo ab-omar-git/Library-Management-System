@@ -1,9 +1,17 @@
 [
     {
-        "isbn": "9780743273565",
-        "title": "The Great Gatsby",
-        "author": "F. Scott Fitzgerald",
-        "publication_date": "1925",
+        "isbn": "9780061120084",
+        "title": "To Kill A Mockingbird",
+        "author": "Harper Lee",
+        "publication_date": "1960",
+        "is_borrowed": false,
+        "borrowed_by": null
+    },
+    {
+        "isbn": "9780451524935",
+        "title": "1984",
+        "author": "George Orwell",
+        "publication_date": "1949",
         "is_borrowed": false,
         "borrowed_by": null
     }
