@@ -121,41 +121,49 @@ class Library:
 
     def add_book(self):
         new_book = Book.from_user_input()
+        for book in self.books:
+            if book.isbn == new_book.isbn:
+                print(f"Book ISBN: {new_book.isbn} already exists. Cannot add duplicate book.")
+                return
         self.books.append(new_book)
         self.save_data()
         print("Book added successfully")
 
     def remove_book(self):
         book_isbn = input("Enter book isbn: ")
-        found = False
-        for book in self.books:
+        book_index = None
+        for idx,book in enumerate(self.books):
             if book.isbn == book_isbn:
-                self.books.remove(book)
-                found = True
-                self.save_data()
-                print("Book removed successfully")
-                break
-        if not found:
+                if book.is_borrowed:
+                    print(f"Cannot remove book '{book.title}' (ISBN: {book.isbn}). It is currently borrowed by member ID: {book.borrowed_by}")
+                    print("Please return the book before removing it.")
+                    return
+                else:
+                    book_index = idx
+                    break
+        if book_index is None:
             print(f"{book_isbn} not in books")
+        else:
+            self.books.pop(book_index)
+            self.save_data()
+            print("Book removed successfully")
 
     def update_book(self):
         book_isbn = input("Enter book isbn: ")
         found = False
         for book in self.books:
             if book.isbn == book_isbn:
-                print(f"Choose field to update:-\n- ISBN\n- Title\n- Author\n- Publication_date")
+                print(f"Choose field to update:-\n- Title\n- Author\n- Publication_date")
                 user_input = input("Choice: ").lower().strip()
 
-                valid_fields = ["isbn", "title", "author", "publication_date"]
+                valid_fields = ["title", "author", "publication_date"]
                 if user_input not in valid_fields:
                     print("Invalid field name.")
                     return
 
                 new_value = input(f"Update {user_input}: ")
 
-                if user_input == "isbn":
-                    new_value = utils.validate_isbn(new_value)
-                elif user_input == "title" or user_input == "author":
+                if user_input == "title" or user_input == "author":
                     new_value = utils.validate_non_empty(new_value, user_input.capitalize())
 
                 setattr(book, user_input, new_value)
@@ -172,22 +180,32 @@ class Library:
 
     def add_member(self):
         new_member = Member.from_user_input()
+        for member in self.members:
+            if member.member_id == new_member.member_id:
+                print(f"Member with member ID: {new_member.member_id} already exists.")
+                return
         self.members.append(new_member)
         self.save_data()
         print("Member added successfully")
 
     def remove_member(self):
         member_id = int(input("Enter Member ID: "))
-        found = False
-        for member in self.members:
+        member_index = None
+        for idx,member in enumerate(self.members):
             if member.member_id == member_id:
-                self.members.remove(member)
-                found = True
-                self.save_data()
-                print('Member removed successfully')
-                break
-        if not found:
+                if member.borrowed_books:
+                    print(f"Cannot remove member {member_id}. They have borrowed books: {', '.join(member.borrowed_books)}")
+                    print("Please return all books before removing this member.")
+                    return
+                else:
+                    member_index = idx
+                    break
+        if member_index is None:
             print(f"{member_id} not in members")
+        else:
+            self.members.pop(member_index)
+            self.save_data()
+            print("Member removed successfully")
 
     def update_member(self):
         member_id = int(input("Enter Member ID: "))
@@ -235,6 +253,9 @@ class Library:
 
         print(f"Enter book {user_choice}")
         user_input = input("-> ").lower().strip()
+        if not user_input:
+            print("Search query cannot be empty.")
+            return
 
         results = []
         found = False

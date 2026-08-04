@@ -27,10 +27,16 @@ while not exit:
             print(f"Error: {e}")
 
     elif user_input == "borrow book":
-        print(library.borrow_book())
+        try:
+            print(library.borrow_book())
+        except ValueError as e:
+            print(f"Error: {e}")
 
     elif user_input == "return book":
-        print(library.return_book())
+        try:
+            print(library.return_book())
+        except ValueError as e:
+            print(f"Error: {e}")
 
     elif user_input == "list books":
         library.list_books()
@@ -48,7 +54,10 @@ while not exit:
             print(f"Error: {e}")
 
     elif user_input == "remove member":
-        library.remove_member()
+        try:
+            library.remove_member()
+        except ValueError as e:
+            print(f"Error: {e}")
 
     elif user_input == "update member":
         try:

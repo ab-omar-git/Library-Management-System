@@ -4,8 +4,8 @@
         "title": "To Kill A Mockingbird",
         "author": "Harper Lee",
         "publication_date": "1960",
-        "is_borrowed": false,
-        "borrowed_by": null
+        "is_borrowed": true,
+        "borrowed_by": 1
     },
     {
         "isbn": "9780451524935",
