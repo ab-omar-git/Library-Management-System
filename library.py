@@ -272,3 +272,60 @@ class Library:
         else:
             for member in results:
                 print(member)
+
+    def sort_books(self):
+        print("Select field to sort by:")
+        print("- Title")
+        print("- Author")
+        print("- Publication date")
+        user_choice = input("Choice: ").lower().strip()
+
+        if user_choice not in ["title", "author", "publication date"]:
+            print("Invalid field choice.")
+            return
+
+        if user_choice == "publication date": user_choice = "publication_date"
+
+        sort_order = input("Sort in descending order? (y/n): ").lower().strip()
+        if sort_order not in ["y", "n"]:
+            print("Invalid sort order choice. Sorting in ascending order by default.")
+            sorted_output = sorted(self.books, key=lambda book: getattr(book, user_choice).lower())
+            for book in sorted_output:
+                print(book)
+        elif sort_order == "y":
+            print("Showing books sorted in descending order.")
+            sorted_output = sorted(self.books, key=lambda book: getattr(book, user_choice).lower(), reverse=True)
+            for book in sorted_output:
+                print(book)
+        else:
+            print("Showing books sorted in ascending order.")
+            sorted_output = sorted(self.books, key=lambda book: getattr(book, user_choice).lower())
+            for book in sorted_output:
+                print(book)
+
+    def sort_members(self):
+        print("Select field to sort by:")
+        print("- Name")
+        print("- Membership Date")
+        user_choice = input("Choice: ").lower().strip()
+        if user_choice not in ["name", "membership date"]:
+            print("Invalid field choice.")
+            return
+        if user_choice == "membership date": user_choice = "membership_date"
+
+        sort_order = input("Sort in descending order? (y/n): ").lower().strip()
+        if sort_order not in ["y", "n"]:
+            print("Invalid sort order choice. Sorting in ascending order by default.")
+            sorted_output = sorted(self.members, key=lambda member: getattr(member, user_choice).lower())
+            for member in sorted_output:
+                print(member)
+        elif sort_order == "y":
+            print("Showing members sorted in descending order.")
+            sorted_output = sorted(self.members, key=lambda member: getattr(member, user_choice).lower(), reverse=True)
+            for member in sorted_output:
+                print(member)
+        else:
+            print("Showing members sorted in ascending order.")
+            sorted_output = sorted(self.members, key=lambda member: getattr(member, user_choice).lower())
+            for member in sorted_output:
+                print(member)

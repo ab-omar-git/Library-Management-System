@@ -5,5 +5,12 @@
         "email": "albert@gmail.com",
         "membership_date": "2026-08-03",
         "borrowed_books": []
+    },
+    {
+        "member_id": 2,
+        "name": "Bryan",
+        "email": "bryan@gmail.com",
+        "membership_date": "2026-08-04",
+        "borrowed_books": []
     }
 ]
