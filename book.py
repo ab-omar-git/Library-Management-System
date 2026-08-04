@@ -1,3 +1,5 @@
+import utils
+
 class Book:
     def __init__(self, isbn, title, author, publication_date):
         self.isbn = isbn
@@ -10,8 +12,14 @@ class Book:
     @classmethod
     def from_user_input(cls):
         isbn = input("Enter the isbn: ")
+        isbn = utils.validate_isbn(isbn)
+
         title = input("Enter the title: ").lower()
+        title = utils.validate_non_empty(title, "Title")
+
         author = input("Enter the author: ").lower()
+        author = utils.validate_non_empty(author, "Author")
+        
         publication_date = input("Enter the publication date: ").lower()
 
         return cls(

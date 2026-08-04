@@ -1,5 +1,6 @@
 import json
 import os
+import utils
 from book import Book
 from member import Member
 
@@ -142,7 +143,7 @@ class Library:
         found = False
         for book in self.books:
             if book.isbn == book_isbn:
-                print(f"Choose field to update:-\n.ISBN\n.Title\n.Author\n.Publication_date")
+                print(f"Choose field to update:-\n- ISBN\n- Title\n- Author\n- Publication_date")
                 user_input = input("Choice: ").lower().strip()
 
                 valid_fields = ["isbn", "title", "author", "publication_date"]
@@ -151,6 +152,12 @@ class Library:
                     return
 
                 new_value = input(f"Update {user_input}: ")
+
+                if user_input == "isbn":
+                    new_value = utils.validate_isbn(new_value)
+                elif user_input == "title" or user_input == "author":
+                    new_value = utils.validate_non_empty(new_value, user_input.capitalize())
+
                 setattr(book, user_input, new_value)
                 found = True
                 self.save_data()
@@ -187,7 +194,7 @@ class Library:
         found = False
         for member in self.members:
             if member.member_id == member_id:
-                print(f"Choose field to update:-\n.Name\n.Email")
+                print(f"Choose field to update:-\n- Name\n- Email")
                 user_input = input("Choice: ").lower().strip()
 
                 valid_fields = ["name", "email"]
@@ -196,6 +203,12 @@ class Library:
                     return
 
                 new_value = input(f"Update {user_input}: ")
+
+                if user_input == "name":
+                    new_value = utils.validate_non_empty(new_value, "Name")
+                elif user_input == "email":
+                    new_value = utils.validate_email(new_value)
+
                 setattr(member, user_input, new_value)
                 found = True
                 self.save_data()

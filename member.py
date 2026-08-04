@@ -1,3 +1,4 @@
+import utils
 from datetime import date
 
 class Member:
@@ -12,9 +13,14 @@ class Member:
 
     @classmethod
     def from_user_input(cls):
-        member_id = int(input("Enter Member ID: "))
+        member_id = input("Enter Member ID: ")
+        if not member_id.isdigit(): raise ValueError("Member ID must be a number")
+
         name = input("Enter Member Name: ").lower()
+        name = utils.validate_non_empty(name, "Member Name")
+
         email = input("Enter Member Email: ").lower()
+        email = utils.validate_email(email)
 
         return cls(
             member_id=member_id,
