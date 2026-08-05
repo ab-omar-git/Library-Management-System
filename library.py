@@ -179,7 +179,12 @@ class Library:
             print(book)
 
     def add_member(self):
-        new_member = Member.from_user_input()
+        member_id = 0
+        if not self.members:
+            member_id = 1
+        else:
+            member_id = len(self.members) + 1
+        new_member = Member.from_user_input(member_id)
         for member in self.members:
             if member.member_id == new_member.member_id:
                 print(f"Member with member ID: {new_member.member_id} already exists.")
@@ -189,7 +194,13 @@ class Library:
         print("Member added successfully")
 
     def remove_member(self):
-        member_id = int(input("Enter Member ID: "))
+        member_id = input("Enter Member ID: ")
+        if not member_id.isdigit():
+            print("Member ID must be a number")
+            return
+        else:
+            member_id = int(member_id)
+
         member_index = None
         for idx,member in enumerate(self.members):
             if member.member_id == member_id:
@@ -208,7 +219,13 @@ class Library:
             print("Member removed successfully")
 
     def update_member(self):
-        member_id = int(input("Enter Member ID: "))
+        member_id = input("Enter Member ID: ")
+        if not member_id.isdigit():
+            print("Member ID must be a number")
+            return
+        else:
+            member_id = int(member_id)
+
         found = False
         for member in self.members:
             if member.member_id == member_id:
