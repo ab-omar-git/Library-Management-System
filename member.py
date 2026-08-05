@@ -12,11 +12,7 @@ class Member:
         self.borrowed_books = []
 
     @classmethod
-    def from_user_input(cls):
-        member_id = input("Enter Member ID: ")
-        if not member_id.isdigit(): raise ValueError("Member ID must be a number")
-        member_id = int(member_id)
-
+    def from_user_input(cls, member_id):
         name = input("Enter Member Name: ").lower()
         name = utils.validate_non_empty(name, "Member Name")
 

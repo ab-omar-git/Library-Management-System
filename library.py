@@ -208,13 +208,17 @@ class Library:
             print(book)
             print()
 
-    def add_member(self, member_id=None, name=None, email=None):
-        if member_id is None or name is None or email is None:
-            new_member = Member.from_user_input()
+    def add_member(self, name=None, email=None):
+        member_id = 0
+
+        if not self.members:
+            member_id = 1
         else:
-            if not str(member_id).isdigit():
-                raise ValueError("Member ID must be a number")
-            member_id = int(member_id)
+            member_id = len(self.members) + 1
+
+        if name is None or email is None:
+            new_member = Member.from_user_input(member_id)
+        else:
             name = utils.validate_non_empty(name, "Name")
             email = utils.validate_email(email)
             new_member = Member(member_id, name, email)

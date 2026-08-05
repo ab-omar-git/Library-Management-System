@@ -7,5 +7,12 @@
         "borrowed_books": [
             "9780451524935"
         ]
+    },
+    {
+        "member_id": 2,
+        "name": "Bryan",
+        "email": "bryan@gmail.com",
+        "membership_date": "2026-08-05",
+        "borrowed_books": []
     }
 ]

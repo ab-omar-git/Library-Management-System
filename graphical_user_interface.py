@@ -286,10 +286,6 @@ class LibraryGUI:
         dialog.transient(self.root)
         dialog.grab_set()
 
-        tk.Label(dialog, text="Member ID:").grid(row=0, column=0, padx=5, pady=5, sticky="e")
-        id_entry = tk.Entry(dialog)
-        id_entry.grid(row=0, column=1, padx=5, pady=5)
-
         tk.Label(dialog, text="Name:").grid(row=1, column=0, padx=5, pady=5, sticky="e")
         name_entry = tk.Entry(dialog)
         name_entry.grid(row=1, column=1, padx=5, pady=5)
@@ -299,12 +295,11 @@ class LibraryGUI:
         email_entry.grid(row=2, column=1, padx=5, pady=5)
 
         def on_ok():
-            mid = id_entry.get()
             name = name_entry.get()
             email = email_entry.get()
             try:
                 with contextlib.redirect_stdout(StringIO()) as output:
-                    self.library.add_member(mid, name, email)
+                    self.library.add_member(name, email)
                     msg = output.getvalue()
                 if "already exists" in msg:
                     messagebox.showerror("Error", msg)
