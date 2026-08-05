@@ -1,0 +1,42 @@
+[
+    {
+        "isbn": "9780061120084",
+        "title": "To Kill A Mockingbird",
+        "author": "Harper Lee",
+        "publication_date": "1960",
+        "is_borrowed": false,
+        "borrowed_by": null
+    },
+    {
+        "isbn": "9780451524935",
+        "title": "1984",
+        "author": "George Orwell",
+        "publication_date": "1949",
+        "is_borrowed": true,
+        "borrowed_by": 1
+    },
+    {
+        "isbn": "9780743273565",
+        "title": "The Great Gatsby",
+        "author": "F. Scott Fitzgerald",
+        "publication_date": "1925",
+        "is_borrowed": false,
+        "borrowed_by": null
+    },
+    {
+        "isbn": "9780141182605",
+        "title": "Pride And Prejudice",
+        "author": "Jane Austen",
+        "publication_date": "1813",
+        "is_borrowed": false,
+        "borrowed_by": null
+    },
+    {
+        "isbn": "9780060935467",
+        "title": "To Kill A Mockingbird (50Th Anniv.)",
+        "author": "Harper Lee",
+        "publication_date": "2010",
+        "is_borrowed": false,
+        "borrowed_by": null
+    }
+]
