@@ -4,15 +4,15 @@
         "title": "To Kill A Mockingbird",
         "author": "Harper Lee",
         "publication_date": "1960",
-        "is_borrowed": true,
-        "borrowed_by": 1
+        "is_borrowed": false,
+        "borrowed_by": null
     },
     {
         "isbn": "9780451524935",
         "title": "1984",
         "author": "George Orwell",
         "publication_date": "1949",
-        "is_borrowed": false,
-        "borrowed_by": null
+        "is_borrowed": true,
+        "borrowed_by": 1
     }
 ]

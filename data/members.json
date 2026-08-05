@@ -2,10 +2,10 @@
     {
         "member_id": 1,
         "name": "Albert",
-        "email": "albert@gmail.com",
+        "email": "albert@yahoo.mail",
         "membership_date": "2026-08-03",
         "borrowed_books": [
-            "9780061120084"
+            "9780451524935"
         ]
     }
 ]

@@ -42,9 +42,16 @@ class Library:
             members_data = [member.to_dict() for member in self.members]
             json.dump(members_data, f, indent=4)
 
-    def borrow_book(self):
-        book_isbn = input("Enter book isbn: ")
-        member_id = int(input("Enter Member ID: "))
+    def borrow_book(self, book_isbn=None, member_id=None):
+        if book_isbn is None: book_isbn = input("Enter book isbn: ")
+        if member_id is None:
+            member_id = int(input("Enter Member ID: "))
+        else:
+            try:
+                member_id = int(member_id)
+            except ValueError:
+                return "Member ID must be a number."
+
         found_book = False
         found_member = False
 
@@ -80,9 +87,16 @@ class Library:
         self.save_data()
         return f"Book is successfully borrowed"
 
-    def return_book(self):
-        book_isbn = input("Enter book isbn: ")
-        member_id = int(input("Enter Member ID: "))
+    def return_book(self, book_isbn=None, member_id=None):
+        if book_isbn is None: book_isbn = input("Enter book isbn: ")
+        if member_id is None:
+            member_id = int(input("Enter Member ID: "))
+        else:
+            try:
+                member_id = int(member_id)
+            except ValueError:
+                return "Member ID must be a number."
+
         found_book = False
         found_member = False
         book_index = None
@@ -119,8 +133,15 @@ class Library:
         self.save_data()
         return f"Book is successfully returned"
 
-    def add_book(self):
-        new_book = Book.from_user_input()
+    def add_book(self, isbn=None, title=None, author=None, publication_date=None):
+        if isbn is None or title is None or author is None or publication_date is None:
+            new_book = Book.from_user_input()
+        else:
+            isbn = utils.validate_isbn(isbn)
+            title = utils.validate_non_empty(title, "Title")
+            author = utils.validate_non_empty(author, "Author")
+            new_book = Book(isbn, title.title(), author.title(), publication_date)
+
         for book in self.books:
             if book.isbn == new_book.isbn:
                 print(f"Book ISBN: {new_book.isbn} already exists. Cannot add duplicate book.")
@@ -129,8 +150,10 @@ class Library:
         self.save_data()
         print("Book added successfully")
 
-    def remove_book(self):
-        book_isbn = input("Enter book isbn: ")
+    def remove_book(self, book_isbn=None):
+        if book_isbn is None:
+            book_isbn = input("Enter book isbn: ")
+
         book_index = None
         for idx,book in enumerate(self.books):
             if book.isbn == book_isbn:
@@ -148,23 +171,29 @@ class Library:
             self.save_data()
             print("Book removed successfully")
 
-    def update_book(self):
-        book_isbn = input("Enter book isbn: ")
+    def update_book(self, book_isbn=None, user_input=None, new_value=None):
+        if book_isbn is None:
+            book_isbn = input("Enter book isbn: ")
+
         found = False
         for book in self.books:
             if book.isbn == book_isbn:
-                print(f"Choose field to update:-\n- Title\n- Author\n- Publication_date")
-                user_input = input("Choice: ").lower().strip()
+                if user_input is None or new_value is None:
+                    print(f"Choose field to update:-\n- Title\n- Author\n- Publication_date")
+                    user_input = input("Choice: ").lower().strip()
 
-                valid_fields = ["title", "author", "publication_date"]
-                if user_input not in valid_fields:
-                    print("Invalid field name.")
-                    return
+                    valid_fields = ["title", "author", "publication_date"]
+                    if user_input not in valid_fields:
+                        print("Invalid field name.")
+                        return
 
-                new_value = input(f"Update {user_input}: ")
+                    new_value = input(f"Update {user_input}: ")
 
-                if user_input == "title" or user_input == "author":
-                    new_value = utils.validate_non_empty(new_value, user_input.capitalize())
+                    if user_input == "title" or user_input == "author":
+                        new_value = utils.validate_non_empty(new_value, user_input.capitalize())
+                else:
+                    if user_input in ["title", "author"]:
+                        new_value = utils.validate_non_empty(new_value, user_input.capitalize())
 
                 setattr(book, user_input, new_value)
                 found = True
@@ -177,9 +206,19 @@ class Library:
     def list_books(self):
         for book in self.books:
             print(book)
+            print()
 
-    def add_member(self):
-        new_member = Member.from_user_input()
+    def add_member(self, member_id=None, name=None, email=None):
+        if member_id is None or name is None or email is None:
+            new_member = Member.from_user_input()
+        else:
+            if not str(member_id).isdigit():
+                raise ValueError("Member ID must be a number")
+            member_id = int(member_id)
+            name = utils.validate_non_empty(name, "Name")
+            email = utils.validate_email(email)
+            new_member = Member(member_id, name, email)
+
         for member in self.members:
             if member.member_id == new_member.member_id:
                 print(f"Member with member ID: {new_member.member_id} already exists.")
@@ -188,8 +227,14 @@ class Library:
         self.save_data()
         print("Member added successfully")
 
-    def remove_member(self):
-        member_id = int(input("Enter Member ID: "))
+    def remove_member(self, member_id=None):
+        if member_id is None:
+            member_id = int(input("Enter Member ID: "))
+        else:
+            if not str(member_id).isdigit():
+                raise ValueError("Member ID must be a number")
+            member_id = int(member_id)
+
         member_index = None
         for idx,member in enumerate(self.members):
             if member.member_id == member_id:
@@ -207,25 +252,40 @@ class Library:
             self.save_data()
             print("Member removed successfully")
 
-    def update_member(self):
-        member_id = int(input("Enter Member ID: "))
+    def update_member(self, member_id=None, user_input=None, new_value=None):
+        if member_id is None:
+            member_id = int(input("Enter Member ID: "))
+        else:
+            if not str(member_id).isdigit():
+                raise ValueError("Member ID must be a number")
+            member_id = int(member_id)
+
         found = False
         for member in self.members:
             if member.member_id == member_id:
-                print(f"Choose field to update:-\n- Name\n- Email")
-                user_input = input("Choice: ").lower().strip()
+                if user_input is None or new_value is None:
+                    print(f"Choose field to update:-\n- Name\n- Email")
+                    user_input = input("Choice: ").lower().strip()
 
-                valid_fields = ["name", "email"]
-                if user_input not in valid_fields:
-                    print("Invalid field name.")
-                    return
+                    valid_fields = ["name", "email"]
+                    if user_input not in valid_fields:
+                        print("Invalid field name.")
+                        return
 
-                new_value = input(f"Update {user_input}: ")
+                    new_value = input(f"Update {user_input}: ")
 
-                if user_input == "name":
-                    new_value = utils.validate_non_empty(new_value, "Name")
-                elif user_input == "email":
-                    new_value = utils.validate_email(new_value)
+                    if user_input == "name":
+                        new_value = utils.validate_non_empty(new_value, "Name")
+                    elif user_input == "email":
+                        new_value = utils.validate_email(new_value)
+                else:
+                    if user_input not in ["name", "email"]:
+                        print("Invalid field name.")
+                        return
+                    if user_input == "name":
+                        new_value = utils.validate_non_empty(new_value, "Name")
+                    elif user_input == "email":
+                        new_value = utils.validate_email(new_value)
 
                 setattr(member, user_input, new_value)
                 found = True
@@ -238,24 +298,34 @@ class Library:
     def list_members(self):
         for member in self.members:
             print(member)
+            print()
 
-    def search_books(self):
-        print("Search books by:-")
-        print("- Title")
-        print("- Author")
-        print("- ISBN")
-        user_choice = input("Choice: ").lower().strip()
+    def search_books(self, user_choice=None, user_input=None):
+        if user_choice is None or user_input is None:
+            print("Search books by:-")
+            print("- Title")
+            print("- Author")
+            print("- ISBN")
+            user_choice = input("Choice: ").lower().strip()
 
-        choices = ["title", "author", "isbn"]
-        if user_choice not in choices:
-            print("Invalid choice.")
-            return
+            if user_choice not in ["title", "author", "isbn"]:
+                print("Invalid choice.")
+                return
 
-        print(f"Enter book {user_choice}")
-        user_input = input("-> ").lower().strip()
-        if not user_input:
-            print("Search query cannot be empty.")
-            return
+            print(f"Enter book {user_choice}")
+            user_input = input("-> ").lower().strip()
+            if not user_input:
+                print("Search query cannot be empty.")
+                return
+
+        else:
+            if user_choice not in ["title", "author", "isbn"]:
+                print("Invalid choice.")
+                return
+            user_input = user_input.lower().strip()
+            if not user_input:
+                print("Search query cannot be empty.")
+                return
 
         results = []
         found = False
@@ -269,28 +339,47 @@ class Library:
         else:
             for book in results:
                 print(book)
+                print()
 
-    def search_members(self):
-        print("Search members by:-")
-        print("- Name")
-        print("- ID")
-        user_choice = input("Choice: ").lower().strip()
+    def search_members(self, user_choice=None, user_input=None):
+        if user_choice is None or user_input is None:
+            print("Search members by:-")
+            print("- Name")
+            print("- ID")
+            user_choice = input("Choice: ").lower().strip()
 
-        choices = ["name", "id"]
-        if user_choice not in choices:
-            print("Invalid choice.")
-            return
+            choices = ["name", "id"]
+            if user_choice not in choices:
+                print("Invalid choice.")
+                return
 
-        if user_choice == "id":
-            user_choice = "member_id"
+            if user_choice == "id":
+                user_choice = "member_id"
 
-        print(f"Enter member {user_choice}")
-        user_input = input("-> ").lower().strip()
-        if user_choice == "member_id":
-            if not user_input.isdigit():
+            print(f"Enter member {user_choice}")
+            user_input = input("-> ").lower().strip()
+            if user_choice == "member_id":
+                if not user_input.isdigit():
+                    print("Invalid Member ID. Must be a number.")
+                    return
+                user_input = int(user_input)
+        else:
+            if user_choice not in ["name", "id"]:
+                print("Invalid choice.")
+                return
+
+            if user_choice == "id": user_choice = "member_id"
+
+            user_input = user_input.lower().strip()
+
+            if not user_input:
+                print("Search query cannot be empty.")
+                return
+            if user_choice == "member_id" and not user_input.isdigit():
                 print("Invalid Member ID. Must be a number.")
                 return
-            user_input = int(user_input)
+            if user_choice == "member_id":
+                user_input = int(user_input)
 
         results = []
         found = False
@@ -306,60 +395,74 @@ class Library:
         else:
             for member in results:
                 print(member)
+                print()
 
-    def sort_books(self):
-        print("Select field to sort by:")
-        print("- Title")
-        print("- Author")
-        print("- Publication date")
-        user_choice = input("Choice: ").lower().strip()
+    def sort_books(self, user_choice=None, reverse=False):
+        if user_choice is None:
+            print("Select field to sort by:")
+            print("- Title")
+            print("- Author")
+            print("- Publication date")
+            user_choice = input("Choice: ").lower().strip()
 
-        if user_choice not in ["title", "author", "publication date"]:
-            print("Invalid field choice.")
-            return
+            if user_choice not in ["title", "author", "publication date"]:
+                print("Invalid field choice.")
+                return
 
-        if user_choice == "publication date": user_choice = "publication_date"
+            if user_choice == "publication date": user_choice = "publication_date"
 
-        sort_order = input("Sort in descending order? (y/n): ").lower().strip()
-        if sort_order not in ["y", "n"]:
-            print("Invalid sort order choice. Sorting in ascending order by default.")
-            sorted_output = sorted(self.books, key=lambda book: getattr(book, user_choice).lower())
-            for book in sorted_output:
-                print(book)
-        elif sort_order == "y":
-            print("Showing books sorted in descending order.")
-            sorted_output = sorted(self.books, key=lambda book: getattr(book, user_choice).lower(), reverse=True)
-            for book in sorted_output:
-                print(book)
+            sort_order = input("Sort in descending order? (y/n): ").lower().strip()
+
+            if sort_order == "y":
+                reverse = True
+            elif sort_order == "n":
+                reverse = False
+            else:
+                print("Invalid field choice, sorting ascending by default.")
+                reverse = False
         else:
-            print("Showing books sorted in ascending order.")
-            sorted_output = sorted(self.books, key=lambda book: getattr(book, user_choice).lower())
-            for book in sorted_output:
-                print(book)
+            if user_choice not in ["title", "author", "publication_date"]:
+                print("Invalid field choice.")
+                return
 
-    def sort_members(self):
-        print("Select field to sort by:")
-        print("- Name")
-        print("- Membership Date")
-        user_choice = input("Choice: ").lower().strip()
-        if user_choice not in ["name", "membership date"]:
-            print("Invalid field choice.")
-            return
-        if user_choice == "membership date": user_choice = "membership_date"
+        sorted_output = sorted(self.books, key=lambda book: getattr(book, user_choice).lower(), reverse=reverse)
+        order = "descending" if reverse else "ascending"
+        print(f"Showing books sorted by {user_choice} in {order} order:")
+        for book in sorted_output:
+            print(book)
+            print()
 
-        sort_order = input("Sort in descending order? (y/n): ").lower().strip()
-        if sort_order not in ["y", "n"]:
-            print("Invalid sort order choice. Sorting in ascending order by default.")
-            sorted_output = sorted(self.members, key=lambda member: getattr(member, user_choice).lower())
-            for member in sorted_output:
-                print(member)
-        elif sort_order == "y":
-            print("Showing members sorted in descending order.")
-            sorted_output = sorted(self.members, key=lambda member: getattr(member, user_choice).lower(), reverse=True)
-            for member in sorted_output:
-                print(member)
+
+    def sort_members(self, user_choice=None, reverse=False):
+        if user_choice is None:
+            print("Select field to sort by:")
+            print("- Name")
+            print("- Membership Date")
+            user_choice = input("Choice: ").lower().strip()
+
+            if user_choice not in ["name", "membership date"]:
+                print("Invalid field choice.")
+                return
+
+            if user_choice == "membership date": user_choice = "membership_date"
+
+            sort_order = input("Sort in descending order? (y/n): ").lower().strip()
+
+            if sort_order == "y":
+                reverse = True
+            elif sort_order == "n":
+                reverse = False
+            else:
+                print("Invalid field choice, sorting ascending by default.")
+                reverse = False
         else:
-            print("Showing members sorted in ascending order.")
-            sorted_output = sorted(self.members, key=lambda member: getattr(member, user_choice).lower())
-            for member in sorted_output:
-                print(member)
+            if user_choice not in ["name", "membership_date"]:
+                print("Invalid field choice.")
+                return
+
+        sorted_output = sorted(self.members, key=lambda member: getattr(member, user_choice).lower(), reverse=reverse)
+        direction = "descending" if reverse else "ascending"
+        print(f"Showing members sorted by {user_choice} in {direction} order:")
+        for member in sorted_output:
+            print(member)
+            print()
