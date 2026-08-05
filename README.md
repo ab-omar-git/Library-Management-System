@@ -10,6 +10,8 @@ A Library Management System built in Python that allows librarians to manage boo
 > - **gui_main_branch** Tkinter Graphical User Interface (GUI)
 >
 > Switch branches to access the version you want.
+>
+> Check **requirements.txt** for sample data if you want to test the code.
 
 ---
 

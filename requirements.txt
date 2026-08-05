@@ -1,2 +1,20 @@
 # This project uses only Python's standard library.
 # No external dependencies are required.
+
+Sample data (Books):-
+
+ISBN: 9780316769488, Title: The Catcher in the Rye, Author: J.D. Salinger, Publication date: 1951
+
+ISBN: 9780061122415, Title: Brave New World, Author: Aldous Huxley, Publication date: 1932
+
+ISBN: 9780141187761, Title: Crime and Punishment, Author: Fyodor Dostoevsky, Publication date: 1866
+
+ISBN: 9780062315007, Title: The Alchemist, Author: Paulo Coelho, Publication date: 1988
+
+ISBN: 9780307474278, Title: The Road, Author: Cormac McCarthy, Publication date: 2006
+
+Sample data (Members):-
+
+Name: Charlie, Email: charlie@gmail.com
+
+Name: David, Email: david@gmail.com
